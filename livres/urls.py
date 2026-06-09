@@ -1,0 +1,17 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+
+    # pages
+    path('livres/', views.liste_livres, name='liste_livres'),
+    path('ajouter/', views.ajouter_livre, name='ajouter_livre'),
+    path('modifier/<int:id>/', views.modifier_livre, name='modifier_livre'),
+    path('supprimer/<int:id>/', views.supprimer_livre, name='supprimer_livre'),
+
+    # API
+    path('api/', views.api_home),  # 🔥 لازمها باش /api/ يخدم
+    path('api/livres/', views.api_livres),
+    path('api/livres/add/', views.api_add_livre),
+]
